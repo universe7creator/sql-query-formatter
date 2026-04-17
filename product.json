@@ -1,0 +1,9 @@
+{
+  "name": "SQL Query Formatter",
+  "slug": "sql-query-formatter",
+  "description": "Format and beautify SQL queries instantly with syntax highlighting. Support for MySQL, PostgreSQL, SQL Server, SQLite, and more.",
+  "price": "$19",
+  "status": "building",
+  "version": "1.0.0",
+  "created_at": "2026-04-17T12:00:00Z"
+}

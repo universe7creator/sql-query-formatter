@@ -1,0 +1,9 @@
+{
+  "name": "sql-query-formatter",
+  "version": "1.0.0",
+  "description": "Format and beautify SQL queries with syntax highlighting",
+  "scripts": {
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {}
+}

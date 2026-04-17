@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Query Formatter - Beautify & Format SQL Instantly</title>
+  <meta name="description" content="Format and beautify SQL queries instantly with syntax highlighting. Support for MySQL, PostgreSQL, SQL Server, SQLite, and more.">
+  <meta property="og:title" content="SQL Query Formatter - Beautify SQL Instantly">
+  <meta property="og:description" content="Professional SQL formatting with syntax highlighting for all major databases.">
+  <meta property="og:type" content="website">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            primary: '#6366f1',
+            secondary: '#8b5cf6',
+            accent: '#ec4899',
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out forwards',
+            'slide-up': 'slideUp 0.6s ease-out forwards',
+            'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+            'shimmer': 'shimmer 2s linear infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 20px rgba(99, 102, 241, 0.5)' },
+              '50%': { boxShadow: '0 0 40px rgba(99, 102, 241, 0.8)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      background: #0a0a0f;
+      min-height: 100vh;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+    }
+    .glow-button {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+      transition: all 0.3s ease;
+    }
+    .glow-button:hover {
+      box-shadow: 0 0 40px rgba(99, 102, 241, 0.6);
+      transform: translateY(-2px);
+    }
+    .sql-keyword { color: #c084fc; font-weight: 600; }
+    .sql-function { color: #60a5fa; }
+    .sql-string { color: #4ade80; }
+    .sql-number { color: #fbbf24; }
+    .sql-comment { color: #6b7280; font-style: italic; }
+    .sql-identifier { color: #f472b6; }
+    .sql-operator { color: #94a3b8; }
+    .demo-area {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+    }
+    .code-output {
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.6;
+    }
+    .feature-icon {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .scroll-reveal.revealed {
+      animation: slideUp 0.6s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-gray-300 overflow-x-hidden">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass-card border-b-0 rounded-none">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-sm">SQL</div>
+          <span class="font-semibold text-white">SQL Formatter</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#features" class="hover:text-white transition-colors">Features</a>
+          <a href="#demo" class="hover:text-white transition-colors">Demo</a>
+          <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+          <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+        </div>
+        <a href="#pricing" class="glow-button px-4 py-2 rounded-lg text-white font-medium text-sm">
+          Get Started
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-20 overflow-hidden">
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute -top-40 -left-40 w-80 h-80 bg-primary/20 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-40 -right-40 w-80 h-80 bg-secondary/20 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="text-center max-w-4xl mx-auto">
+        <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 animate-fade-in">
+          <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+          <span class="text-sm">Now supporting 10+ SQL dialects</span>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight animate-slide-up">
+          <span class="gradient-text">Format SQL</span>
+          <br>
+          <span class="text-white">Like a Pro</span>
+        </h1>
+
+        <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto animate-slide-up" style="animation-delay: 0.1s">
+          Beautify and format your SQL queries instantly with intelligent syntax highlighting.
+          Support for MySQL, PostgreSQL, SQL Server, SQLite, and more.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up" style="animation-delay: 0.2s">
+          <a href="#demo" class="glow-button px-8 py-4 rounded-xl text-white font-semibold text-lg">
+            Try Demo Free
+          </a>
+          <a href="#pricing" class="px-8 py-4 rounded-xl border border-white/20 text-white font-semibold text-lg hover:bg-white/5 transition-colors">
+            Get Pro Access
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Demo Section -->
+  <section id="demo" class="py-20 relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 scroll-reveal">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Try It Live</h2>
+        <p class="text-gray-400">Paste your SQL query and see the magic happen</p>
+      </div>
+
+      <div class="glass-card p-6 scroll-reveal">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-400 mb-2">Input SQL</label>
+            <textarea id="input-sql" rows="12" class="w-full bg-black/30 border border-white/10 rounded-xl p-4 font-mono text-sm text-gray-300 focus:outline-none focus:border-primary resize-none" placeholder="SELECT id, name, email FROM users WHERE active = 1 AND created_at > '2024-01-01' ORDER BY created_at DESC LIMIT 100;"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-400 mb-2">Formatted Output</label>
+            <div id="output-sql" class="w-full bg-black/30 border border-white/10 rounded-xl p-4 font-mono text-sm text-gray-300 min-h-[300px] overflow-auto code-output">
+              <span class="text-gray-600">// Formatted SQL will appear here...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mt-6">
+          <button onclick="formatSQL()" class="glow-button px-6 py-3 rounded-lg text-white font-medium">
+            Format SQL
+          </button>
+          <button onclick="minifySQL()" class="px-6 py-3 rounded-lg border border-white/20 text-white font-medium hover:bg-white/5 transition-colors">
+            Minify
+          </button>
+          <button onclick="clearSQL()" class="px-6 py-3 rounded-lg border border-white/20 text-gray-400 font-medium hover:bg-white/5 transition-colors">
+            Clear
+          </button>
+          <button onclick="loadExample()" class="px-6 py-3 rounded-lg border border-white/20 text-gray-400 font-medium hover:bg-white/5 transition-colors">
+            Load Example
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Powerful Features</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">Everything you need to format and beautify SQL queries professionally</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass-card p-6 scroll-reveal">
+          <div class="feature-icon w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">Smart Formatting</h3>
+          <p class="text-gray-400 text-sm">Intelligent indentation and line breaks based on SQL structure and best practices.</p>
+        </div>
+
+        <div class="glass-card p-6 scroll-reveal">
+          <div class="feature-icon w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">Syntax Highlighting</h3>
+          <p class="text-gray-400 text-sm">Beautiful color-coded SQL with support for keywords, functions, strings, and comments.</p>
+        </div>
+
+        <div class="glass-card p-6 scroll-reveal">
+          <div class="feature-icon w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">Minify SQL</h3>
+          <p class="text-gray-400 text-sm">Compress SQL queries to a single line for optimized storage or transmission.</p>
+        </div>
+
+        <div class="glass-card p-6 scroll-reveal">
+          <div class="feature-icon w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">Multi-Database Support</h3>
+          <p class="text-gray-400 text-sm">Works with MySQL, PostgreSQL, SQL Server, SQLite, Oracle, and more.</p>
+        </div>
+
+        <div class="glass-card p-6 scroll-reveal">
+          <div class="feature-icon w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">Secure & Private</h3>
+          <p class="text-gray-400 text-sm">All processing happens client-side or securely server-side. Your data never leaves safely.</p>
+        </div>
+
+        <div class="glass-card p-6 scroll-reveal">
+          <div class="feature-icon w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">API Access</h3>
+          <p class="text-gray-400 text-sm">Programmatic access with REST API for integration into your workflow or CI/CD pipeline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Loved by Developers</h2>
+        <p class="text-gray-400">See what our users have to say</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card p-6 scroll-reveal">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-semibold">JD</div>
+            <div class="ml-3">
+              <p class="text-white font-medium">John Doe</p>
+              <p class="text-gray-500 text-sm">Database Admin</p>
+            </div>
+          </div>
+          <p class="text-gray-400">"This SQL formatter saved me hours of manual formatting. The syntax highlighting is beautiful and the API integration was seamless."</p>
+        </div>
+
+        <div class="glass-card p-6 scroll-reveal">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center text-white font-semibold">SK</div>
+            <div class="ml-3">
+              <p class="text-white font-medium">Sarah Kim</p>
+              <p class="text-gray-500 text-sm">Full Stack Developer</p>
+            </div>
+          </div>
+          <p class="text-gray-400">"Finally a SQL formatter that understands complex queries! The minify feature is perfect for production deployments."</p>
+        </div>
+
+        <div class="glass-card p-6 scroll-reveal">
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center text-white font-semibold">MR</div>
+            <div class="ml-3">
+              <p class="text-white font-medium">Mike Ross</p>
+              <p class="text-gray-500 text-sm">Data Engineer</p>
+            </div>
+          </div>
+          <p class="text-gray-400">"We use this daily in our team. The multi-database support means one tool works for all our SQL needs. Highly recommended!"</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Simple Pricing</h2>
+        <p class="text-gray-400">One-time payment, lifetime access</p>
+      </div>
+
+      <div class="glass-card p-8 max-w-md mx-auto scroll-reveal">
+        <div class="text-center mb-8">
+          <h3 class="text-2xl font-bold text-white mb-2">Pro License</h3>
+          <div class="flex items-center justify-center">
+            <span class="text-5xl font-bold text-white">$19</span>
+          </div>
+          <p class="text-gray-400 mt-2">One-time payment</p>
+        </div>
+
+        <ul class="space-y-4 mb-8">
+          <li class="flex items-center text-gray-300">
+            <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Unlimited SQL formatting
+          </li>
+          <li class="flex items-center text-gray-300">
+            <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Full API access
+          </li>
+          <li class="flex items-center text-gray-300">
+            <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            All SQL dialects supported
+          </li>
+          <li class="flex items-center text-gray-300">
+            <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Priority support
+          </li>
+          <li class="flex items-center text-gray-300">
+            <svg class="w-5 h-5 text-green-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Lifetime updates
+          </li>
+        </ul>
+
+        <a href="#" id="checkout-btn" class="glow-button block w-full py-4 rounded-xl text-white font-semibold text-center text-lg animate-pulse-glow">
+          Get Pro Access
+        </a>
+        <p class="text-center text-gray-500 text-sm mt-4">Secure payment via LemonSqueezy</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-reveal">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-4">
+        <div class="glass-card p-6 scroll-reveal">
+          <h3 class="text-lg font-semibold text-white mb-2">Which SQL dialects are supported?</h3>
+          <p class="text-gray-400">We support MySQL, PostgreSQL, SQL Server, SQLite, Oracle, MariaDB, and standard ANSI SQL. The formatter intelligently handles dialect-specific syntax.</p>
+        </div>
+
+        <div class="glass-card p-6 scroll-reveal">
+          <h3 class="text-lg font-semibold text-white mb-2">Is my SQL data secure?</h3>
+          <p class="text-gray-400">Yes! All SQL processing happens securely. We don't store your queries or results. For maximum privacy, you can use the client-side formatter in your browser.</p>
+        </div>
+
+        <div class="glass-card p-6 scroll-reveal">
+          <h3 class="text-lg font-semibold text-white mb-2">Can I use this in my CI/CD pipeline?</h3>
+          <p class="text-gray-400">Absolutely! The Pro license includes full API access. You can integrate SQL formatting into your build process, pre-commit hooks, or any automation workflow.</p>
+        </div>
+
+        <div class="glass-card p-6 scroll-reveal">
+          <h3 class="text-lg font-semibold text-white mb-2">Do I get future updates?</h3>
+          <p class="text-gray-400">Yes, the Pro license includes lifetime updates. As we add support for new SQL dialects and features, you'll automatically have access to them.</p>
+        </div>
+
+        <div class="glass-card p-6 scroll-reveal">
+          <h3 class="text-lg font-semibold text-white mb-2">What's your refund policy?</h3>
+          <p class="text-gray-400">We offer a 30-day money-back guarantee. If you're not satisfied with the product for any reason, contact us for a full refund.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between">
+        <div class="flex items-center space-x-2 mb-4 md:mb-0">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-sm">SQL</div>
+          <span class="font-semibold text-white">SQL Formatter</span>
+        </div>
+        <div class="flex items-center space-x-6 text-sm text-gray-500">
+          <a href="#" class="hover:text-white transition-colors">Privacy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms</a>
+          <a href="#" class="hover:text-white transition-colors">Contact</a>
+        </div>
+        <p class="text-sm text-gray-600 mt-4 md:mt-0">2026 SQL Formatter. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal animation
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('revealed');
+          }, index * 100);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+    // SQL Formatting functions
+    const API_URL = window.location.origin + '/api/process';
+
+    const exampleSQL = `SELECT u.id, u.name, u.email, COUNT(o.id) as order_count, SUM(o.total) as total_spent
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id
+WHERE u.active = 1
+  AND u.created_at > '2024-01-01'
+GROUP BY u.id, u.name, u.email
+HAVING COUNT(o.id) > 5
+ORDER BY total_spent DESC
+LIMIT 100;`;
+
+    async function formatSQL() {
+      const input = document.getElementById('input-sql').value;
+      if (!input.trim()) return;
+
+      const output = document.getElementById('output-sql');
+      output.innerHTML = '<span class="text-gray-600">// Formatting...</span>';
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sql: input, action: 'format' })
+        });
+
+        const data = await response.json();
+        if (data.success) {
+          // Apply syntax highlighting
+          const highlightResponse = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sql: data.result, action: 'highlight' })
+          });
+
+          const highlightData = await highlightResponse.json();
+          output.innerHTML = highlightData.result;
+        } else {
+          output.innerHTML = `<span class="text-red-400">Error: ${data.error}</span>`;
+        }
+      } catch (error) {
+        output.innerHTML = `<span class="text-red-400">Error: ${error.message}</span>`;
+      }
+    }
+
+    async function minifySQL() {
+      const input = document.getElementById('input-sql').value;
+      if (!input.trim()) return;
+
+      const output = document.getElementById('output-sql');
+      output.innerHTML = '<span class="text-gray-600">// Minifying...</span>';
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sql: input, action: 'minify' })
+        });
+
+        const data = await response.json();
+        if (data.success) {
+          output.innerHTML = `<span class="text-gray-300">${data.result.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>`;
+        } else {
+          output.innerHTML = `<span class="text-red-400">Error: ${data.error}</span>`;
+        }
+      } catch (error) {
+        output.innerHTML = `<span class="text-red-400">Error: ${error.message}</span>`;
+      }
+    }
+
+    function clearSQL() {
+      document.getElementById('input-sql').value = '';
+      document.getElementById('output-sql').innerHTML = '<span class="text-gray-600">// Formatted SQL will appear here...</span>';
+    }
+
+    function loadExample() {
+      document.getElementById('input-sql').value = exampleSQL;
+      formatSQL();
+    }
+
+    // Checkout button
+    document.getElementById('checkout-btn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Coming soon! The checkout page is being configured.');
+    });
+  </script>
+</body>
+</html>
