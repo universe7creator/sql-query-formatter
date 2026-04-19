@@ -3,7 +3,10 @@
   "slug": "sql-query-formatter",
   "description": "Format and beautify SQL queries instantly with syntax highlighting. Support for MySQL, PostgreSQL, SQL Server, SQLite, and more.",
   "price": "$19",
-  "status": "building",
+  "status": "live",
   "version": "1.0.0",
-  "created_at": "2026-04-17T12:00:00Z"
+  "created_at": "2026-04-17T12:00:00Z",
+  "vercel_url": "https://sql-query-formatter.vercel.app",
+  "checkout_url": "https://profitbridge.lemonsqueezy.com/checkout/buy/737af03e-3f84-4a5b-adbe-02a3f5e1c672",
+  "lemon_checkout_url": "https://profitbridge.lemonsqueezy.com/checkout/buy/737af03e-3f84-4a5b-adbe-02a3f5e1c672"
 }
